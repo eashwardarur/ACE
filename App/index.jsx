@@ -11,6 +11,7 @@ import HomePage from './HomePage';
 import ProfilePage from './ProfilePage';
 import BookingsPage from './BookingsPage';
 import AboutPage from './AboutPage';
+import SignUpPage from './SignUpPage';
 import Navigation from './Navigation';
 
 const App = () => {
@@ -27,6 +28,8 @@ const App = () => {
         return <BookingsPage />;
       case 'about':
         return <AboutPage />;
+      case 'signup':
+          return <SignUpPage onBack={() => setActiveScreen('home')} />;
       default:
         return <HomePage />;
     }
@@ -45,6 +48,7 @@ const App = () => {
       <Navigation 
         activeScreen={activeScreen} 
         onChangeScreen={setActiveScreen} 
+        onSignUp={() => setActiveScreen('signup')}
       />
     </SafeAreaView>
   );
